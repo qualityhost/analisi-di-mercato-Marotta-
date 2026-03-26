@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Investimento Turistico: Marotta 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Base styling for typography and colors */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc; /* light slate */
+            color: #1e293b; /* slate 800 */
+        }
+        
+        /* Mandatory Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 400px; }
+        }
+        @media (max-width: 640px) {
+            .chart-container { height: 250px; }
+        }
+
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#1e3a8a', /* deep sea blue */
+                            teal: '#0d9488', /* accent teal */
+                            sand: '#fef3c7', /* warm sand */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="antialiased selection:bg-brand-teal selection:text-white">
+
+<!-- Chosen Palette: Deep Sea Blue (#1e3a8a), Accent Teal (#0d9488), Warm Sand (#fef3c7), Slate Neutrals. Chosen to evoke a professional coastal real estate environment. -->
+<!-- Application Structure Plan: A single-page dashboard designed for an investor. It flows logically from Executive Summary (including the specific property evaluation) -> Market Demand (Macro) -> Supply & Competitors (Micro) -> Financial Performance (Data) -> Strategic Action Plan. Navigation is handled via a sticky top menu for quick access. Interactive charts and tabbed data tables condense information without cluttering the view. -->
+<!-- Visualization & Content Choices: 
+    1. Seasonality: Bar Chart (Chart.js) - Best to show volume differences across months.
+    2. Origins: Doughnut Chart (Chart.js) - Shows part-to-whole relationships clearly.
+    3. Performance (ADR/Occ): Mixed Line/Bar Chart (Chart.js) - Correlates pricing strategy with occupancy density over time.
+    4. Competitor Pricing: HTML Table with visual color cues (Tailwind) - Allows quick scanning of text/numbers. 
+    NO SVG or Mermaid used. Pure HTML/Tailwind for UI components and Chart.js rendered on Canvas. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<nav class="sticky top-0 z-50 glass-panel shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+            <div class="flex items-center">
+                <span class="text-2xl mr-2">🏖️</span>
+                <span class="font-bold text-xl text-brand-blue tracking-tight">Marotta Invest</span>
+            </div>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#property" class="text-sm font-medium text-slate-600 hover:text-brand-teal transition">Valutazione Immobile</a>
+                <a href="#demand" class="text-sm font-medium text-slate-600 hover:text-brand-teal transition">Domanda</a>
+                <a href="#supply" class="text-sm font-medium text-slate-600 hover:text-brand-teal transition">Offerta & Prezzi</a>
+                <a href="#performance" class="text-sm font-medium text-slate-600 hover:text-brand-teal transition">Performance Dati</a>
+                <a href="#strategy" class="bg-brand-blue text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-900 transition shadow-sm">Piano d'Azione</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+    <!-- Header Section -->
+    <header class="text-center space-y-4 max-w-3xl mx-auto">
+        <h1 class="text-4xl font-extrabold text-slate-900">Analisi Mercato Turistico: Marotta (PU) 2024</h1>
+        <p class="text-lg text-slate-600">Report strategico per investimenti immobiliari nel settore Short-Term Rental. Analisi basata su trend di mercato e benchmark di zona per ottimizzare rendimento e posizionamento.</p>
+        <div class="inline-block bg-brand-sand text-yellow-800 px-4 py-2 rounded-full text-sm font-semibold mt-4">
+            📍 Destinazione Balneare a forte stagionalità
+        </div>
+    </header>
+
+    <!-- SECTION: PROPERTY EVALUATION -->
+    <section id="property" class="scroll-mt-24">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-brand-blue flex items-center"><span class="mr-2">🎯</span> Valutazione Asset Specifico</h2>
+            <p class="text-slate-600 mt-2">Analisi delle potenzialità dell'immobile target fornito in base alle attuali dinamiche del mercato di Marotta.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 p-4">
+                <h3 class="font-bold text-slate-800">Caratteristiche Immobile:</h3>
+                <p class="italic text-slate-600 text-sm">"Ristrutturato completamente, terrazzo con vista, un bagno e un divano letto, 2 parcheggi privati, 150 metri dal mare, aria condizionata, ascensore."</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+                <div class="p-6">
+                    <h4 class="font-bold text-emerald-600 flex items-center mb-3"><span class="mr-2">➕</span> Punti di Forza (Premium)</h4>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>2 Parcheggi Privati:</strong> Inestimabile in estate a Marotta. Giustifica un markup del 15-20% sul prezzo a notte.</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Terrazzo vista mare & 150m:</strong> Altissima attrattiva emozionale per le OTA.</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>A/C & Ristrutturato:</strong> Abbassa i costi di manutenzione iniziali e garantisce recensioni positive sul comfort.</li>
+                        <li class="flex items-start"><span class="text-green-500 mr-2">✓</span> <strong>Ascensore:</strong> Amplia il target (anziani, passeggini).</li>
+                    </ul>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-bold text-amber-600 flex items-center mb-3"><span class="mr-2">⚠️</span> Limiti / Attenzioni</h4>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">!</span> <strong>Capacità limitata (Divano letto, 1 Bagno):</strong> Configurazione tipica da bilocale/monolocale. Target massimo 2-4 persone.</li>
+                        <li class="flex items-start"><span class="text-amber-500 mr-2">!</span> <strong>Usura:</strong> Il divano letto per uso quotidiano subisce forte usura. Necessita di materasso di altissima qualità per evitare recensioni negative.</li>
+                    </ul>
+                </div>
+                <div class="p-6 bg-slate-50">
+                    <h4 class="font-bold text-brand-blue mb-3">Verdetto Investitore</h4>
+                    <p class="text-sm text-slate-700 mb-4">L'immobile è <strong>altamente competitivo</strong>. I due parcheggi e la vista lo posizionano nella fascia alta (Premium) per la sua tipologia (Bilocale/Studio).</p>
+                    <div class="bg-brand-teal text-white p-3 rounded-lg text-center font-bold text-sm">
+                        Modello Suggerito: Rent-to-Rent o Proprietà a Reddito (Affitti Brevi).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: DEMAND -->
+    <section id="demand" class="scroll-mt-24">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-brand-blue flex items-center"><span class="mr-2">📈</span> Analisi della Domanda e Stagionalità</h2>
+            <p class="text-slate-600 mt-2">Comprensione dei flussi turistici, dei periodi di picco e dell'origine dei viaggiatori per ottimizzare il marketing.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Seasonality Chart -->
+            <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                <h3 class="text-lg font-bold text-slate-800 mb-1">Presenze Mensili (Stima Trend)</h3>
+                <p class="text-xs text-slate-500 mb-4">Forte concentrazione estiva tipica della riviera marchigiana.</p>
+                <div class="chart-container">
+                    <canvas id="seasonalityChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Origins & Motivations -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">Provenienza Turisti</h3>
+                    <p class="text-xs text-slate-500 mb-4">Mercato prevalentemente domestico con crescita DACH.</p>
+                    <div class="chart-container" style="height: 250px; max-height: 250px;">
+                        <canvas id="originsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-brand-blue text-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-lg font-bold mb-3 flex items-center"><span class="mr-2">💡</span> Driver di Domanda</h3>
+                    <ul class="space-y-3 text-sm text-blue-100">
+                        <li><strong>1. Mare e Relax (70%):</strong> Famiglie in cerca di spiagge di sabbia/ghiaia accessibili e sicure.</li>
+                        <li><strong>2. Enogastronomia & Entroterra (15%):</strong> Escursioni verso cantine (Bianchello) e borghi storici nei giorni nuvolosi.</li>
+                        <li><strong>3. Eventi Locali (10%):</strong> Sagra della Tratta, eventi estivi sul lungomare.</li>
+                        <li><strong>4. Smart Working (5%):</strong> Trend emergente in bassa stagione (Sett/Ott, Apr/Mag).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: SUPPLY & PRICING -->
+    <section id="supply" class="scroll-mt-24">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-brand-blue flex items-center"><span class="mr-2">🏨</span> Offerta Ricettiva e Prezzi Medi</h2>
+            <p class="text-slate-600 mt-2">Mappatura dei competitor e benchmark tariffario per definire il posizionamento dell'asset.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 p-6">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">Matrice Prezzi ed Occupazione (Stima 2024)</h3>
+                    <p class="text-sm text-slate-500">Valori medi indicativi per il mercato extra-alberghiero di Marotta.</p>
+                </div>
+                <!-- Interactive Toggle for Season -->
+                <div class="mt-4 md:mt-0 bg-slate-100 p-1 rounded-lg flex space-x-1">
+                    <button id="btn-high-season" class="px-4 py-2 text-sm font-bold bg-white text-brand-blue rounded shadow-sm transition">Alta Stagione (Lug-Ago)</button>
+                    <button id="btn-low-season" class="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition">Media/Bassa</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-600 text-sm uppercase tracking-wider">
+                            <th class="p-4 font-semibold border-b border-slate-200 rounded-tl-lg">Tipologia</th>
+                            <th class="p-4 font-semibold border-b border-slate-200">Competizione</th>
+                            <th class="p-4 font-semibold border-b border-slate-200">ADR (Prezzo/Notte)</th>
+                            <th class="p-4 font-semibold border-b border-slate-200">Occupazione Estiva</th>
+                            <th class="p-4 font-semibold border-b border-slate-200 rounded-tr-lg">Target Principale</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricing-table-body" class="text-sm divide-y divide-slate-100">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 border border-slate-200 rounded-lg bg-slate-50">
+                    <h4 class="font-bold text-slate-800 mb-2">Punti di Forza Competitor Locali</h4>
+                    <p class="text-sm text-slate-600">Conoscenza storica dei clienti (clientela fidelizzata che torna da anni negli stessi bagni/hotel), gestione familiare accogliente, pacchetti spiaggia inclusi.</p>
+                </div>
+                <div class="p-4 border border-slate-200 rounded-lg bg-slate-50">
+                    <h4 class="font-bold text-slate-800 mb-2">Punti di Debolezza Competitor</h4>
+                    <p class="text-sm text-slate-600">Design spesso obsoleto ("stile anni '80"), scarsa digitalizzazione (no self check-in, presenza OTA basilare), mancanza di servizi premium (es. AC non sempre presente, parcheggi assenti).</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION: PERFORMANCE DATA (SIMULATED AIRDNA) -->
+    <section id="performance" class="scroll-mt-24">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-brand-blue flex items-center"><span class="mr-2">📊</span> Dinamica Tariffaria vs Occupazione</h2>
+            <p class="text-slate-600 mt-2">Relazione stimata tra prezzo applicato (ADR) e tasso di riempimento mensile.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-md border border-slate-200">
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+            
+            <div class="mt-6 p-4 bg-blue-50 text-blue-800 rounded-lg text-sm border border-blue-100">
+                <strong>Analisi dei Dati:</strong> I dati confermano che Marotta è un mercato <em>High-Season Dependent</em>. Le revenues principali si generano in sole 10 settimane. L'opportunità reale risiede nell'ottimizzare l'ADR (prezzo) in altissima stagione sfruttando i propri USP (i 2 parcheggi e la vista) e adottare una strategia di prezzo aggressiva (bassa) nei mesi spalla (Maggio, Giugno, Settembre) per catturare la poca domanda disponibile (coppie, smart workers).
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION: STRATEGIC PLAN -->
+    <section id="strategy" class="scroll-mt-24">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-brand-blue flex items-center"><span class="mr-2">♟️</span> Analisi Strategica & Piano d'Azione</h2>
+            <p class="text-slate-600 mt-2">Raccomandazioni operative per il posizionamento dell'immobile analizzato.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Strategy Content -->
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-t-4 border-t-brand-teal">
+                    <h3 class="font-bold text-slate-800 mb-2">1. Target Profittevole</h3>
+                    <p class="text-sm text-slate-600">Per l'appartamento in esame (bilocale, 1 bagno, ascensore): <strong>Coppie (anche senior) e Piccole Famiglie (max 1 bimbo)</strong>. Evitare gruppi numerosi per usura e limitazioni del bagno singolo.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md border border-t-4 border-t-brand-blue">
+                    <h3 class="font-bold text-slate-800 mb-2">2. Punti Differenzianti (USP)</h3>
+                    <p class="text-sm text-slate-600">Sfruttare ferocemente i <strong>2 posti auto privati</strong> nel marketing. A Marotta in estate il parcheggio è critico. Offrire self check-in, Wi-Fi veloce (fibra) e kit mare (ombrellone portatile, teli) per battere i competitor datati.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md border border-t-4 border-t-emerald-500">
+                    <h3 class="font-bold text-slate-800 mb-2">3. Canali di Acquisizione</h3>
+                    <ul class="text-sm text-slate-600 space-y-1 list-disc list-inside">
+                        <li><strong>Booking.com:</strong> 60% (Forte per mercato italiano e last minute).</li>
+                        <li><strong>Airbnb:</strong> 30% (Ottimo per mercato estero DACH e smart worker).</li>
+                        <li><strong>Diretto/Social:</strong> 10% (Fidelizzazione clienti anni successivi).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Calendar / Action Plan -->
+            <div class="bg-slate-800 p-6 rounded-xl shadow-md text-white">
+                <h3 class="text-xl font-bold mb-4 text-brand-sand">Date Chiave & Opportunità 2025</h3>
+                <ul class="space-y-4 mb-8">
+                    <li class="border-b border-slate-700 pb-2">
+                        <span class="block text-brand-teal font-bold">Aprile - Maggio 2025</span>
+                        <span class="text-sm text-slate-300">Ponti di Primavera (Pasqua, 25 Aprile, 1 Maggio). Target: Coppie, short break. Prezzi medi.</span>
+                    </li>
+                    <li class="border-b border-slate-700 pb-2">
+                        <span class="block text-brand-teal font-bold">Giugno 2025</span>
+                        <span class="text-sm text-slate-300">Inizio stagione. Focus su mercato estero (Germania ha vacanze scolastiche scaglionate).</span>
+                    </li>
+                    <li class="border-b border-slate-700 pb-2">
+                        <span class="block text-brand-sand font-bold">Luglio - Agosto 2025 (PICCO)</span>
+                        <span class="text-sm text-slate-300">Saturazione totale. Richiedere soggiorni minimi (Min. Stay 5-7 notti) per ottimizzare i costi di pulizia. Massimizzare ADR. Sfruttare la "Festa della Tratta" locale.</span>
+                    </li>
+                    <li class="pb-2">
+                        <span class="block text-brand-teal font-bold">Settembre 2025</span>
+                        <span class="text-sm text-slate-300">Mercato silver (pensionati) e coppie senza figli. Prezzi in calo ma buona occupazione.</span>
+                    </li>
+                </ul>
+
+                <div class="bg-brand-blue p-4 rounded-lg border border-blue-700">
+                    <h4 class="font-bold text-white mb-2 uppercase text-sm tracking-wider">Le 3 Mosse Chiave per Entrare</h4>
+                    <ol class="list-decimal list-inside text-sm space-y-2 text-blue-100">
+                        <li><strong>Pricing Dinamico:</strong> Impostare tariffe alte (+20% vs mercato) nei weekend estivi garantendo il parcheggio come benefit esclusivo.</li>
+                        <li><strong>Visual Marketing:</strong> Servizi fotografici professionali che esaltino la luce, il terrazzo e *mostrino* i parcheggi.</li>
+                        <li><strong>Setup Operativo:</strong> Installare serratura smart per check-in h24, azzerando i costi di accoglienza fisica.</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4">
+        <p>Analisi Mercato Immobiliare Turistico - Simulazione Dati 2024</p>
+        <p class="mt-2 text-xs opacity-60">Generato per valutazione strategica investimenti in ambito Property Management e Affitti Brevi.</p>
+    </div>
+</footer>
+
+<script>
+    // Data definition for UI state
+    const pricingData = {
+        high: [
+            { type: 'Monolocale / Studio', comp: 'Alta', adr: '€ 80 - 110', occ: '85%', target: 'Coppie' },
+            { type: 'Bilocale (Il tuo asset)', comp: 'Altissima', adr: '€ 110 - 160', occ: '90%', target: 'Coppie, Piccole Fam.' },
+            { type: 'Trilocale', comp: 'Media', adr: '€ 140 - 200', occ: '80%', target: 'Famiglie' },
+            { type: 'Villa / Indipendente', comp: 'Bassa', adr: '€ 250 - 400+', occ: '75%', target: 'Gruppi, Famiglie' }
+        ],
+        low: [
+            { type: 'Monolocale / Studio', comp: 'Bassa', adr: '€ 45 - 60', occ: '25%', target: 'Business, Coppie' },
+            { type: 'Bilocale (Il tuo asset)', comp: 'Media', adr: '€ 55 - 75', occ: '30%', target: 'Coppie, Smart Workers' },
+            { type: 'Trilocale', comp: 'Alta', adr: '€ 70 - 90', occ: '15%', target: 'Operai in trasferta' },
+            { type: 'Villa / Indipendente', comp: 'Bassa', adr: '€ 120 - 180', occ: '5%', target: 'Eventi sporadici' }
+        ]
+    };
+
+    // DOM Elements
+    const tableBody = document.getElementById('pricing-table-body');
+    const btnHigh = document.getElementById('btn-high-season');
+    const btnLow = document.getElementById('btn-low-season');
+
+    // Function to render table
+    function renderTable(season) {
+        tableBody.innerHTML = '';
+        const data = pricingData[season];
+        data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-slate-50 transition';
+            
+            // Highlight the user's asset row
+            const isAsset = row.type.includes('tuo asset');
+            if (isAsset) tr.classList.add('bg-blue-50', 'border-l-4', 'border-brand-blue');
+
+            tr.innerHTML = `
+                <td class="p-4 ${isAsset ? 'font-bold text-brand-blue' : 'text-slate-800'}">${row.type}</td>
+                <td class="p-4 text-slate-600">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium 
+                        ${row.comp === 'Altissima' ? 'bg-red-100 text-red-800' : 
+                          row.comp === 'Alta' ? 'bg-orange-100 text-orange-800' : 
+                          row.comp === 'Media' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'}">
+                        ${row.comp}
+                    </span>
+                </td>
+                <td class="p-4 font-semibold text-slate-700">${row.adr}</td>
+                <td class="p-4 text-slate-600">
+                    <div class="flex items-center">
+                        <span class="mr-2">${row.occ}</span>
+                        <div class="w-full bg-slate-200 rounded-full h-1.5 hidden sm:block">
+                            <div class="bg-brand-teal h-1.5 rounded-full" style="width: ${row.occ}"></div>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-4 text-slate-600">${row.target}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    // Toggle logic for pricing table
+    function setSeason(season) {
+        if (season === 'high') {
+            btnHigh.className = 'px-4 py-2 text-sm font-bold bg-white text-brand-blue rounded shadow-sm transition';
+            btnLow.className = 'px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition';
+        } else {
+            btnLow.className = 'px-4 py-2 text-sm font-bold bg-white text-brand-blue rounded shadow-sm transition';
+            btnHigh.className = 'px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition';
+        }
+        renderTable(season);
+    }
+
+    btnHigh.addEventListener('click', () => setSeason('high'));
+    btnLow.addEventListener('click', () => setSeason('low'));
+
+    // Initialize Table
+    renderTable('high');
+
+    // --- Chart.js Initializations ---
+    
+    // Common Chart Options for responsivness
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { font: { family: "'Segoe UI', sans-serif" } } },
+            tooltip: { backgroundColor: 'rgba(30, 41, 59, 0.9)', padding: 10, cornerRadius: 4 }
+        }
+    };
+
+    // 1. Seasonality Chart
+    const ctxSeasonality = document.getElementById('seasonalityChart').getContext('2d');
+    new Chart(ctxSeasonality, {
+        type: 'bar',
+        data: {
+            labels: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+            datasets: [{
+                label: 'Arrivi Stimati',
+                data: [500, 600, 1200, 3500, 5000, 15000, 35000, 45000, 12000, 2000, 800, 1000],
+                backgroundColor: '#0d9488',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [2, 4], color: '#e2e8f0' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // 2. Origins Chart
+    const ctxOrigins = document.getElementById('originsChart').getContext('2d');
+    new Chart(ctxOrigins, {
+        type: 'doughnut',
+        data: {
+            labels: ['Lombardia/Nord Ita', 'Emilia Romagna', 'Marche (Locale)', 'DACH (Ger/Svi/Aus)', 'Altri Estero'],
+            datasets: [{
+                data: [35, 25, 15, 20, 5],
+                backgroundColor: ['#1e3a8a', '#3b82f6', '#93c5fd', '#0d9488', '#fef3c7'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            ...commonOptions,
+            cutout: '60%',
+            plugins: {
+                legend: { position: 'right', labels: { boxWidth: 12 } }
+            }
+        }
+    });
+
+    // 3. Performance Chart (Simulated AirDNA)
+    const ctxPerformance = document.getElementById('performanceChart').getContext('2d');
+    new Chart(ctxPerformance, {
+        type: 'line',
+        data: {
+            labels: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+            datasets: [
+                {
+                    type: 'line',
+                    label: 'ADR (Prezzo Medio €)',
+                    data: [55, 55, 60, 75, 85, 110, 150, 180, 95, 65, 55, 60],
+                    borderColor: '#1e3a8a',
+                    backgroundColor: '#1e3a8a',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    type: 'bar',
+                    label: 'Tasso Occupazione (%)',
+                    data: [10, 12, 18, 30, 40, 65, 88, 95, 55, 20, 10, 15],
+                    backgroundColor: 'rgba(13, 148, 136, 0.4)',
+                    borderColor: '#0d9488',
+                    borderWidth: 1,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            ...commonOptions,
+            scales: {
+                y: {
+                    type: 'linear', display: true, position: 'left',
+                    title: { display: true, text: 'Euro (€)', font: {size: 10} }
+                },
+                y1: {
+                    type: 'linear', display: true, position: 'right',
+                    title: { display: true, text: 'Occupazione (%)', font: {size: 10} },
+                    grid: { drawOnChartArea: false },
+                    max: 100
+                },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+</script>
+</body>
+</html>
